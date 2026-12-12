@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue,
+  pdftitle={Center-out orders for footrule Pseudo-Mallows},
+  pdfauthor={Yuanhongde Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\elbo}{\mathcal{L}}
+\newcommand{\rad}{\operatorname{rad}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Center-out orders for footrule Pseudo-Mallows\par}
+  \vspace{5pt}
+  {\large Joint consistency and a weak-signal converse\par}
+  \vspace{10pt}
+  {\large Yuanhongde Wang\par}
+  {\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}\quad$\cdot$\quad December 2026\par}
+\end{center}
+
+\begin{abstract}
+The Optimal Pseudo-Mallows Conjecture of Liu et al.\ asks whether visiting items from the center of the true ranking outwards maximizes an asymptotic evidence lower bound. Its literal uncentered limit equals $-\infty$ for every order when there are at least two items. We prove a nondegenerate statement for the same finite-sample objective: every center-out order has exponentially vanishing joint reverse KL and absolute regret. Conversely, for $0<\alpha n^2<1$, every other order has both losses tending to $+\infty$. Thus the center-out orders are exactly those that work for every fixed positive scale. The proofs, including the probability step, are formalized in Lean~4.
+\end{abstract}
+
+\section{Model and result}
+Let $n\ge1$ be fixed. A ranking $r\in S_n$ assigns rank $r_i$ to item $i$. Write
+$d(r,s)=\sum_i|r_i-s_i|$, $\beta=\alpha/n$ with $\alpha>0$ fixed. Under the model of \cite[Sec.~2]{liu}, the full rankings $R^{(1)},R^{(2)},\ldots$ are independent with law proportional to $\exp[-\beta d(r,\rho_0)]$, for a fixed true consensus $\rho_0$. With a uniform prior, put
+\[
+ X_{ij}=\beta\sum_{\ell=1}^N|R_i^{(\ell)}-j|,\quad L_N(s)=\sum_i X_{i,s_i},\quad
+ P_N(s)=\frac{e^{-L_N(s)}}{Z_N},\quad Z_N=\sum_{s\in S_n}e^{-L_N(s)} .
+\]
+An order $o=(o_1,\ldots,o_n)$ visits items; its priority permutation is $v=o^{-1}$. The fixed-order proposal, rather than a mixture of such proposals, is
+\[
+ q_{o,N}(s)=\prod_{k=1}^n\frac{\exp(-X_{o_k,s_{o_k}})}{D_k(s)},
+ \qquad D_k(s)=\sum_{j=k}^n \exp(-X_{o_k,s_{o_j}}).
+\]
+The ranks $\{s_{o_j}:j\ge k\}$ are precisely those unused before step $k$. In particular the denominator only depends on that prefix. Each conditional mass sums to one. An order is a \emph{V-order} if $\rad((\rho_0)_{o_k})$ is nondecreasing, where $\rad(i)=|2i-(n+1)|$; each tie can be broken either way. This is Definition 2.1 of \cite{liu} in visit-order notation.
+
+\begin{theorem}\label{th:main}
+Write $K_{o,N}=\KL(q_{o,N}\,\|\,P_N)$ and $A_{o,N}=\max_{p\in S_n}\elbo_{p,N}-\elbo_{o,N}$ for the absolute regret in the objective (8) of \cite{liu}. \emph{All positive scales.} There is $c=c(n,\alpha)>0$ such that almost surely, eventually and simultaneously for all V-orders,
+\[
+ 0\le A_{o,N}\le K_{o,N}\le
+ \big[n!-1+\beta N n^2(n-1)^2\big]e^{-cN}.
+\]
+\emph{Weak-signal converse.} If $\alpha n^2<1$, almost surely every non-V-order satisfies $K_{o,N},A_{o,N}\to+\infty$.
+
+\emph{Uncentered objective.} For $n\ge2$ and any fixed $\alpha>0$, almost surely $\elbo_{o,N}\to-\infty$ for every order.
+\end{theorem}
+
+\newpage
+\section{A cut comparison for the footrule law}
+Relabel items by their true ranks, so $\rho_0=\id$; this changes neither the likelihoods nor any sequential probability. Let $R$ be one observation and $w(r)=e^{-\beta d(r,\id)}$. Define
+\[
+ H_t(r)=\#\{a\le t:r_a>t\}\quad(0\le t\le n),\qquad z=e^{-2\beta}.
+\]
+Since the signed displacements sum to zero, $d(r,\id)=2\sum_t H_t(r)$: a rightward edge contributes its length to the sum of the cut heights. The endpoints are zero and consecutive heights differ by at most one.
+
+The area interpretation and the Motzkin path multiplicities are due to Guay-Paquet and Petersen \cite[Props.~3.2 and 4.2]{gp}. We give a counting argument suited to marking a single step. On levels $0,\ldots,n$, let $T$ be symmetric tridiagonal with
+\[
+ T(h,h)=2h+1,\qquad T(h,h+1)=T(h+1,h)=h+1,
+\]
+and put $a_0(h)=\ind_{\{h=0\}}$, $a_{m+1}(j)=z^j\sum_h a_m(h)T(h,j)$.
+
+\begin{lemma}\label{lem:edge}
+For $1\le i\le n$ the unnormalized mass at one marked step is
+\[
+ \sum_{r:H_{i-1}(r)=h,\ H_i(r)=j} w(r)=a_{i-1}(h)\,T(h,j)\,a_{n-i}(j).
+\]
+\end{lemma}
+\begin{proof}
+Fix a realizable height prefix through time $t<n$ ending at $h$ and put $F=n-t$. Exactly $h$ of the unseen rows are matched to seen columns, and exactly $h$ of the unseen columns come from seen rows. Swap row $t+1$ with any unseen row and, independently, column $t+1$ with any unseen column. Each such pair of swaps bijects the permutations with that height prefix to themselves.
+
+Of the $F^2$ choices, $h^2$ give a down step: both choices connect to the seen part. An up step requires both choices to be internal to the unseen square but not matched to one another, giving $(F-h)(F-h-1)$ choices. The remaining $(F-h)(2h+1)$ choices give a flat step. Averaging over swaps therefore gives the exact proportions in the counting measure, without assuming conditional independence of the edges.
+
+For $C(F,h)=F!\binom{F}{h}$, with the binomial coefficient zero for $h>F$, those proportions are
+\[
+ \frac{T(h,j)C(F-1,j)}{C(F,h)},\qquad j=h-1,h,h+1
+\]
+for levels in range. Starting from $C(n,0)=n!$ and ending at $C(0,0)=1$ leaves the product of the $T$-weights. A path ending at zero cannot exceed its remaining step count, so no missing path enters through a zero denominator. Multiplying by $z^{\sum_t H_t}$ charges each interior height once. Read the suffix backwards using symmetry of $T$; the two walks include the endpoint weights at $h,j$, respectively, giving the formula.
+\end{proof}
+
+\begin{lemma}\label{lem:tp}
+For $L\le M$ and $u<v$,
+\[
+ a_L(u)a_M(v)\ \ge\ a_L(v)a_M(u).
+\]
+\end{lemma}
+\begin{proof}
+Every ordered $2$-by-$2$ minor of $T$ is nonnegative. A nonzero off-diagonal product forces identical adjacent row and column index sets $\{h,h+1\}$, and then
+$(2h+1)(2h+3)>(h+1)^2$. Column scaling by $z^j$ preserves this. At $L=0$ the claim follows from the support of $a_0$. For the induction step expand the determinant and pair the two source indices in both orders: each $h<j$ contributes the preceding determinant at $h,j$ times the scaled minor in rows $h,j$ and columns $u,v$. Equal indices cancel.
+\end{proof}
+
+\newpage
+\section{A strict outward gap}
+Write $i'=n+1-i$ and $\ell_i(a)=\E |R_i-a|$. A good first step is not enough: the proposal must favor the true rank at \emph{every} correct prefix, even if the opposite member of a tied layer has not yet been visited. The following row inequality handles precisely these alternatives.
+
+\begin{lemma}\label{lem:out}
+For any $\beta>0$ and any distinct ranks $i,b$ with $\rad(b)\ge\rad(i)$,
+\[
+                 \ell_i(b)>\ell_i(i).
+\]
+\end{lemma}
+\begin{proof}
+We first show that if $i\le i'$ then
+\[
+ \Prob(R_i<i)<\tfrac12. \tag{1}
+\]
+For such $i$ take $L=i-1$ and $M=n-i$, so $L\le M$. By Lemmas~\ref{lem:edge} and~\ref{lem:tp}, the mass of the step $h\to h+1$ at $i$ is at least that of its reverse:
+\[
+ a_L(h)T(h,h+1)a_M(h+1)
+ \ \ge\ a_L(h+1)T(h+1,h)a_M(h).
+\]
+Consequently $\E(H_i-H_{i-1})\ge0$. The increment is
+\[
+ H_i-H_{i-1}=\ind_{\{R_i>i\}}-\ind_{\{(R^{-1})_i<i\}}.
+\]
+Inversion preserves $w$. Thus $\Prob(R_i>i)\ge\Prob(R_i<i)$, and the positive probability of the event $R_i=i$ yields strictness in (1).
+
+For $a<i$ and $i\le i'$, the difference $|R_i-a|-|R_i-i|$ is $i-a$ when $R_i\ge i$ and is always at least $-(i-a)$. It follows that
+\[
+ \ell_i(a)-\ell_i(i)\ \ge\ (i-a)\big[1-2\Prob(R_i<i)\big]>0. \tag{2}
+\]
+
+We next compare different rows. For $i<j$ and $a<b$,
+\[
+ \ell_i(b)-\ell_i(a)\ \ge\ \ell_j(b)-\ell_j(a), \tag{3}
+\]
+strictly if $a=i,b=j$. Indeed, pair a permutation $r$ with the permutation $\widetilde r$ obtained by swapping its ranks at $i,j$, naming the pair so $r_i<r_j$. The elementary Monge inequality
+\[
+ |u-a|+|v-b|\le |u-b|+|v-a| \qquad (u\le v,\ a\le b)
+\]
+gives $w(r)\ge w(\widetilde r)$ and makes $g(u)=|u-b|-|u-a|$ nonincreasing. The pair's unnormalized contribution to the difference in (3) is
+$[w(r)-w(\widetilde r)][g(r_i)-g(r_j)]\ge0$. For $a=i,b=j$ the pair containing $\id$ contributes strictly positively.
+
+Simultaneously reflecting item positions and ranks preserves the law, so $\ell_{i'}(a')=\ell_i(a)$. For $i<i'$ apply strict (3) with $j=i'$, $a=i$, $b=i'$ and reflect: the right side is the negative of the left, hence $\ell_i(i')>\ell_i(i)$. For $b>i'$ and $i\le i'$, (3) (or equality of the rows if $i=i'$) gives
+\[
+ \ell_i(b)-\ell_i(i')\ \ge\ \ell_{i'}(b)-\ell_{i'}(i')>0,
+\]
+where the strict inequality reflects (2). This covers the whole left half, including the center. Reflection gives the right half.
+\end{proof}
+
+\newpage
+\section{The finite objective and its limit}
+Let $D(s)=\prod_k D_k(s)$. Since the numerators of the proposal and the posterior coincide, $q_{o,N}(s)/P_N(s)=Z_N/D(s)$. With natural logarithms,
+\[
+ \elbo_{o,N}=\sum_s q_{o,N}(s)\log D(s)=\log Z_N-K_{o,N}. \tag{4}
+\]
+This reads the nested fraction in \cite[Eq.~(8)]{liu} as the product obtained in the preceding derivation; see also \cite[Sec.~2.4]{early}. It supplies the removable value when $\log D(s)=0$, including $n=1$. In particular $0\le A_{o,N}\le K_{o,N}$ by nonnegativity of KL.
+
+\paragraph{Posterior margins.}
+For any $s\ne\id$, $\E[d(R,s)-d(R,\id)]>0$. Indeed the two unnormalized likelihoods have equal sums over $r$ by reindexing positions. Apply $e^x\ge1+x$ to $x=-\beta(d(r,s)-d(r,\id))$, with strict inequality at $r=\id$. Multiplying by $w(r)$ and summing proves the assertion.
+
+For $n\ge2$ choose $c>0$ strictly smaller than $\beta$ times each of the finitely many positive gaps just proved and those of Lemma~\ref{lem:out}. By the strong law applied to the indicators of the $n!$ possible full observations, the empirical frequencies converge simultaneously almost surely. Empirical mean costs are linear combinations of these frequencies. On this event, eventually
+\begin{align*}
+ L_N(s)-L_N(\id)&\ge cN &&(s\ne\id),\\
+ X_{ij}-X_{ii}&\ge cN &&(j\ne i,\ \rad(j)\ge\rad(i)).
+\end{align*}
+The same threshold in $N$ works for every V-order, independently of the tie choices.
+
+\paragraph{Proposal margins.}
+At each correct prefix of a V-order, all remaining alternatives to the true rank satisfy the second inequality. Each therefore has weight at most $e^{-cN}$ times the weight of the true rank. Summing first-error probabilities gives
+\[
+ 1-q_{o,N}(\id)\le n(n-1)e^{-cN}.
+\]
+No empirical row loss is conditioned on excluding ranks already assigned. The first inequality above gives
+\[
+ 0\le \log Z_N+L_N(\id)
+ =\log\!\left(1+\sum_{s\ne\id} e^{L_N(\id)-L_N(s)}\right)
+ \le(n!-1)e^{-cN}.
+\]
+Finally $L_N(s)-L_N(\id)\le B_N:=\beta N n(n-1)$ for every $s$. Using $\log q_{o,N}(s)\le0$ in the definition of KL yields
+\[
+ K_{o,N}\le\log Z_N+L_N(\id)+(1-q_{o,N}(\id))B_N,
+\]
+as claimed. At $n=1$ both probability distributions are identical point masses.
+
+\paragraph{What the raw limit says.}
+For $n\ge2$, the preceding posterior bound implies
+$\log Z_N/N\to-\beta\E d(R,\id)<0$ almost surely. Equation (4) bounds every ELBO above by $\log Z_N$. The extended-real limit placed inside the maximization in \cite[Sec.~2.2]{liu} therefore ties all orders at $-\infty$. The vanishing absolute regret is a stronger, nonvacuous conclusion about that same finite objective. It does not assert exact ties or exact maximization at each sufficiently large finite sample size.
+
+\newpage
+\section{Why the V-orders are necessary at weak signal}
+A non-V-order visits some item $i$ before an item $j$ with $\rad(j)<\rad(i)$. We show this inversion forces the proposal to miss the true consensus when $\alpha n^2<1$.
+
+\begin{lemma}\label{lem:in}
+If $0<\alpha n^2<1$ and $\rad(j)<\rad(i)$ then $\ell_i(j)<\ell_i(i)$.
+\end{lemma}
+\begin{proof}
+Write $f(u)=|u-j|-|u-i|$ and $U(a)=\sum_{u=1}^n|u-a|$. Since $U(a+1)-U(a)=2a-n$, one obtains
+\[
+ U(j)-U(i)=(j-i)(i+j-n-1)\ \le\ -|j-i|.
+\]
+Indeed the right-hand product is negative by the strict radius comparison and its second factor is integral. Summing over uniform permutations gives
+\[
+ n\sum_r f(r_i)=n![U(j)-U(i)]\le -n!|j-i|.
+\]
+On the other hand $0\le n(1-w(r))\le n\beta d(r,\id)\le\alpha n^2<1$. As $|f|\le |j-i|$, the difference between $n\sum_r w(r)f(r_i)$ and the uniform sum above has absolute value strictly less than $n!|j-i|$. The tilted sum is negative, and its normalization does not change the sign.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+Consider the path assigning the true rank to every item. When it reaches $i$, rank $j$ is still available. Bounding the path probability by just this step's success probability and keeping only the $j$ term in its denominator gives
+\[
+ q_{o,N}(\id)\le \exp(X_{ij}-X_{ii})\longrightarrow0
+\]
+exponentially fast, by Lemma~\ref{lem:in} and the same frequency event as before. For $q=q_{o,N}$, $\sum_s q(s)\log q(s)\ge1-n!$ follows from $\log(1/q(s))\le1/q(s)-1$. The global posterior margins still hold. Hence eventually
+\[
+ K_{o,N}
+ \ge \sum_s q(s)\log q(s)+\sum_s q(s)[L_N(s)-L_N(\id)]
+ \ge (1-q(\id))cN-n!.
+\]
+This tends to $+\infty$. Comparing the ELBO with that of any one V-order $p$, (4) gives $A_{o,N}\ge K_{o,N}-K_{p,N}\to+\infty$. All comparisons are simultaneous because the collection of permutations is finite.
+\end{proof}
+
+\paragraph{Quantifiers.}
+The positive conclusion holds for every fixed $\alpha>0$ separately. The converse uses a sufficient weak-signal range, not a claimed sharp threshold. Together they characterize the orders with vanishing joint KL for every scale. They do not characterize the set at each larger fixed scale. In particular, the statement does not intersect probability-one events from different data-generating laws.
+
+The target is the joint divergence (7), not the empirical approximation by marginal divergences (19) in Appendix B.2 of \cite{liu}. Neither the randomized order mixture (9) nor the finite-sample order-estimation procedure in Section 2.3.2 is needed for this result.
+
+\newpage
+\section{Formal verification and reproducibility}
+\paragraph{Probability model.}
+The Lean development uses zero-based ranks and an arbitrary probability space. The hypothesis \texttt{PM.FiniteIID} is measurability of the coordinate events together with the product mass of each finite prefix. More explicitly, for every $m$ and $s\in(S_n)^m$ it requires
+\[
+ \Prob(R^{(1)}=s_1,\ldots,R^{(m)}=s_m)=\prod_{\ell=1}^m p(s_\ell),
+ \qquad p(r)=\frac{e^{-\beta d(r,\rho_0)}}{\sum_{u}e^{-\beta d(u,\rho_0)}}.
+\]
+It does not assume frequency convergence. The normalizing constant is invariant under the true-center relabeling, as is the proposal and objective.
+
+\paragraph{A finite-alphabet strong law.}
+For completeness, the formal argument for the probability step is short. If $\E f=0$, $|f|\le1$ on a finite alphabet and $\varepsilon>0$, put $t=\min(1/4,\varepsilon/4)$. For $x\le1/2$, $e^{-x}\ge1-x$ gives $e^x\le 1+x+2x^2$ because $(1-x)(1+x+2x^2)=1+x^2(1-2x)\ge1$. Hence
+\[
+ \E e^{tf}\le1+2t^2<e^{t\varepsilon},
+ \qquad b:=\E e^{t(f-\varepsilon)}<1.
+\]
+On words satisfying $\sum_{\ell=1}^m f(s_\ell)\ge m\varepsilon$, the product of the $m$ exponential factors for $f-\varepsilon$ is at least one. Summing against word masses bounds the event probability by $b^m$ by factorization. Borel--Cantelli gives the eventual strict upper bound almost surely. Apply this also to $-f$, intersect over $\varepsilon=1/k$ for positive integers $k$, then take $f(x)=\ind_{\{x=a\}}-p(a)$ for each letter $a$. Here a letter is a complete ranking.
+
+\paragraph{Map of statements.}
+The Lean~4.33.1 results below are in the \texttt{PM} namespace:
+\begin{itemize}
+ \setlength{\itemsep}{1pt}
+ \item \texttt{edge\_identity}, \texttt{walk\_minor}, \texttt{gap\_pos}: marked cuts, ordered minors, outward gaps;
+ \item \texttt{proposal\_sum}, \texttt{elbo\_identity}, \texttt{finite\_KL}: normalization and finite bounds;
+ \item \texttt{iid\_rate}, \texttt{iid\_optimal}, \texttt{iid\_raw\_limit}: the positive result and the uncentered limit;
+ \item \texttt{strict\_inward\_gap}, \texttt{iid\_classification}: the converse for $\alpha n^2<1$.
+\end{itemize}
+Independent exact-integer and rational scripts check small instances. They are not used by the proofs. The project and exposition were prepared with AI assistance.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{4pt}
+\bibitem{liu} S.~Q. Liu, V. Vitelli, C. Mannino, A. Frigessi and I. Scheel.
+\href{https://proceedings.mlr.press/v306/liu26ee.html}{Pseudo-Mallows for Efficient Probabilistic Preference Learning}.
+\emph{Proceedings of ICML}, PMLR \textbf{306} (2026), 78648--78680.
+\bibitem{early} Q. Liu et al. Earlier version of \cite{liu}, \href{https://arxiv.org/abs/2205.13911v1}{arXiv:2205.13911v1} (2022), Sec.~2.4.
+\bibitem{gp} M. Guay-Paquet and T.~K. Petersen.
+\href{https://doi.org/10.37236/4329}{The generating function for total displacement}.
+\emph{Electronic Journal of Combinatorics} \textbf{21}(3) (2014), P3.37. See also \href{https://arxiv.org/abs/1404.4674}{arXiv:1404.4674}.
+\end{thebibliography}
+\end{document}

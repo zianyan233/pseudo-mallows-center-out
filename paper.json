@@ -1,0 +1,19 @@
+{
+  "title": "Center-out orders for footrule Pseudo-Mallows: Joint consistency and a weak-signal converse",
+  "authors": [
+    {
+      "given-names": "Yuanhongde",
+      "family-names": "Wang",
+      "orcid": "https://orcid.org/0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-12",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/center-out.pdf",
+  "tex": "paper/center-out.tex",
+  "abstract": "For fixed item count, a uniform prior, and iid full rankings from the footrule Mallows model, we show that every center-out order gives a Pseudo-Mallows approximation whose joint reverse KL and absolute regret against the best order's evidence lower bound vanish almost surely, for every fixed positive scale. In the weak-signal range alpha times n squared less than one, both quantities diverge for all other orders. The raw uncentered limit alone cannot distinguish orders, and finite-sample optimality is not claimed.",
+  "verification": "Independent clean Lean 4.33.1 rebuild of 24 modules, 164 theorem probes with only standard axioms, and independent exact Python checks.",
+  "aiDisclosure": "AI tools assisted mathematical exploration, drafting and formalization. This is a preprint, not an assertion of peer review."
+}

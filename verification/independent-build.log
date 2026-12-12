@@ -1,0 +1,57 @@
+✔ [1986/2010] Built PMBasic (2.4s)
+✔ [1987/2010] Built PMHeight (2.6s)
+✔ [1988/2010] Built PMMonge (3.2s)
+✔ [1989/2010] Built PMTransfer (2.0s)
+✔ [1990/2010] Built PMRadial (2.9s)
+✔ [1991/2010] Built PMShuffle (2.7s)
+✔ [1992/2010] Built PMCounts (2.6s)
+✔ [1993/2010] Built PMKernel (2.5s)
+✔ [1994/2010] Built PMCenter (2.0s)
+✔ [1995/2010] Built PMRows (2.1s)
+✔ [1996/2010] Built PMProposal (2.1s)
+✔ [1997/2010] Built PMObjective (2.0s)
+✔ [1998/2010] Built PMFinite (2.1s)
+✔ [1999/2010] Built PMPopulation (2.2s)
+✔ [2000/2010] Built PMEmpirical (2.4s)
+✔ [2001/2010] Built PMRelabel (2.6s)
+✔ [2002/2010] Built PMAsymptotic (2.6s)
+✔ [2003/2010] Built PMConcentration (2.4s)
+✔ [2004/2010] Built PMSLLN (2.3s)
+✔ [2005/2010] Built PMConclusion (2.1s)
+✔ [2006/2010] Built PMSmall (2.8s)
+✔ [2007/2010] Built PMConverse (2.0s)
+✔ [2008/2010] Built PMClassification (2.0s)
+ℹ [2009/2010] Built PseudoMallows (1.9s)
+info: PseudoMallows.lean:3:0: 'PM.edge_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:4:0: 'PM.walk_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:5:0: 'PM.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:6:0: 'PM.population_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:7:0: 'PM.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:8:0: 'PM.proposal_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:9:0: 'PM.P_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:10:0: 'PM.elbo_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:11:0: 'PM.KL_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:12:0: 'PM.finite_KL' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:13:0: 'PM.finite_ELBO' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:14:0: 'PM.Mallows_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:15:0: 'PM.common_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:16:0: 'PM.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:17:0: 'PM.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:18:0: 'PM.raw_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:19:0: 'PM.subunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:20:0: 'PM.cylinder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:21:0: 'PM.indicator_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:22:0: 'PM.typical_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:23:0: 'PM.iid_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:24:0: 'PM.iid_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:25:0: 'PM.iid_raw_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:26:0: 'PM.strict_inward_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:27:0: 'PM.weak_inversion_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:28:0: 'PM.exists_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:29:0: 'PM.KL_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:30:0: 'PM.inversion_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:31:0: 'PM.inversion_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:32:0: 'PM.inversion_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:33:0: 'PM.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PseudoMallows.lean:34:0: 'PM.iid_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2010 jobs).

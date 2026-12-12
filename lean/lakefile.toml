@@ -1,0 +1,12 @@
+name = "pseudo_mallows"
+version = "0.1.0"
+defaultTargets = ["PseudoMallows"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "PseudoMallows"
+roots = ["PMBasic","PMHeight","PMTransfer","PMRadial","PMShuffle","PMCounts","PMKernel","PMCenter","PMMonge","PMRows","PMProposal","PMObjective","PMFinite","PMPopulation","PMEmpirical","PMRelabel","PMAsymptotic","PMConcentration","PMSLLN","PMConclusion","PMConverse","PMSmall","PMClassification","PseudoMallows"]

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this research note and the associated Lean formalization."
+title: "Center-out orders for footrule Pseudo-Mallows: Joint consistency and a weak-signal converse"
+authors:
+  - given-names: Yuanhongde
+    family-names: Wang
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+version: "1.0.0"
+license: MIT
+date-released: 2026-12-12

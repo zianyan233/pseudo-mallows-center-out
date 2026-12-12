@@ -1,0 +1,53 @@
+{
+  "status": "SOLVED",
+  "headline": "Almost-sure joint consistency and asymptotic ELBO optimality of all center-out orders for fixed-size footrule Pseudo-Mallows, with a weak-signal converse.",
+  "source": "https://proceedings.mlr.press/v306/liu26ee.html",
+  "scope": "ICML 2026 section 2.2, fixed order, uniform prior, iid full rankings, fixed n and positive alpha. The literal uncentered criterion is degenerate for n >= 2. No claim of exact finite-sample maximization, of a sharp weak-signal cutoff, or of prior publication.",
+  "theorems": {
+    "PM.iid_rate": "For every fixed alpha > 0, the joint reverse KL of every V-order is eventually bounded by ((n! - 1) + (alpha/n) N n^2 (n-1)^2) exp(-c N) almost surely for some deterministic c > 0.",
+    "PM.iid_optimal": "Joint KL and absolute regret against the finite-sample best ELBO go to zero for all V-orders almost surely.",
+    "PM.iid_raw_limit": "At n >= 2, uncentered ELBO tends to negative infinity for every order almost surely.",
+    "PM.iid_classification": "At 0 < alpha n^2 < 1, V-orders are exactly the orders for which KL or regret tends to zero; for each other order both quantities diverge to positive infinity almost surely."
+  },
+  "lean_files": [
+    "lean/PMAsymptotic.lean",
+    "lean/PMBasic.lean",
+    "lean/PMCenter.lean",
+    "lean/PMClassification.lean",
+    "lean/PMConcentration.lean",
+    "lean/PMConclusion.lean",
+    "lean/PMConverse.lean",
+    "lean/PMCounts.lean",
+    "lean/PMEmpirical.lean",
+    "lean/PMFinite.lean",
+    "lean/PMHeight.lean",
+    "lean/PMKernel.lean",
+    "lean/PMMonge.lean",
+    "lean/PMObjective.lean",
+    "lean/PMPopulation.lean",
+    "lean/PMProposal.lean",
+    "lean/PMRadial.lean",
+    "lean/PMRelabel.lean",
+    "lean/PMRows.lean",
+    "lean/PMSLLN.lean",
+    "lean/PMShuffle.lean",
+    "lean/PMSmall.lean",
+    "lean/PMTransfer.lean",
+    "lean/PseudoMallows.lean"
+  ],
+  "verify_cmd": "python3 verify.py && python3 weak_signal.py && python3 finite.py && cd lean && lake build PseudoMallows && lake env lean ../verification/DeepProbe.lean",
+  "verification": {
+    "toolchain": "Lean 4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "concat_lean_sha256": "ccf83d493aa9e0a76786d3ecf4db8e3b941bec131ba89e879154ba2c7614ea9e",
+    "clean_build_exit": 0,
+    "independent_rebuild_exit": 0,
+    "public_theorem_probes": 164,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "finite_example": "Independent exact Python-only check at n = 3 and N = 1; not a Lean statement."
+  }
+}

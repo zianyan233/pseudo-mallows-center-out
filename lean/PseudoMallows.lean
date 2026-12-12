@@ -1,0 +1,34 @@
+import PMClassification
+
+#print axioms PM.edge_identity
+#print axioms PM.walk_minor
+#print axioms PM.gap_pos
+#print axioms PM.population_global
+#print axioms PM.available
+#print axioms PM.proposal_sum
+#print axioms PM.P_sum
+#print axioms PM.elbo_identity
+#print axioms PM.KL_nonneg
+#print axioms PM.finite_KL
+#print axioms PM.finite_ELBO
+#print axioms PM.Mallows_sum
+#print axioms PM.common_margin
+#print axioms PM.rate
+#print axioms PM.optimal
+#print axioms PM.raw_limit
+#print axioms PM.subunit
+#print axioms PM.cylinder_bound
+#print axioms PM.indicator_law
+#print axioms PM.typical_ae
+#print axioms PM.iid_rate
+#print axioms PM.iid_optimal
+#print axioms PM.iid_raw_limit
+#print axioms PM.strict_inward_gap
+#print axioms PM.weak_inversion_explicit
+#print axioms PM.exists_V
+#print axioms PM.KL_lower
+#print axioms PM.inversion_zero
+#print axioms PM.inversion_linear
+#print axioms PM.inversion_diverges
+#print axioms PM.classify
+#print axioms PM.iid_classification
