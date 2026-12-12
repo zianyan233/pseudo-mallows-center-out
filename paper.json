@@ -15,5 +15,7 @@
   "tex": "paper/center-out.tex",
   "abstract": "For fixed item count, a uniform prior, and iid full rankings from the footrule Mallows model, we show that every center-out order gives a Pseudo-Mallows approximation whose joint reverse KL and absolute regret against the best order's evidence lower bound vanish almost surely, for every fixed positive scale. In the weak-signal range alpha times n squared less than one, both quantities diverge for all other orders. The raw uncentered limit alone cannot distinguish orders, and finite-sample optimality is not claimed.",
   "verification": "Independent clean Lean 4.33.1 rebuild of 24 modules, 164 theorem probes with only standard axioms, and independent exact Python checks.",
-  "aiDisclosure": "AI tools assisted mathematical exploration, drafting and formalization. This is a preprint, not an assertion of peer review."
+  "aiDisclosure": "AI tools assisted mathematical exploration, drafting and formalization. This is a preprint, not an assertion of peer review.",
+  "doi": "10.5281/zenodo.25129001",
+  "zenodoDoi": "10.5281/zenodo.25129001"
 }

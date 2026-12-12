@@ -1,5 +1,7 @@
 # Center-out orders for footrule Pseudo-Mallows
 
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25129001.svg)](https://doi.org/10.5281/zenodo.25129001)
+
 [Six-page note (PDF)](paper/center-out.pdf) · [TeX](paper/center-out.tex) · [Proof in Markdown](PROOF.md)
 
 This project addresses the Optimal Pseudo-Mallows Conjecture in [Liu et al., ICML 2026, §2.2](https://proceedings.mlr.press/v306/liu26ee.html). Fix the number of items, use the footrule Mallows law with iid full rankings, a uniform prior and a single fixed visit order. The divergence is the **joint** reverse KL of (7), not the marginal approximation used in Appendix B.2.
